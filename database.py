@@ -5,7 +5,7 @@ def connect():
         host="localhost",
         database="intern_db",
         user="postgres",
-        password="Yasser"   # CHANGE THIS to your pgAdmin password
+        password=""   # CHANGE THIS to your pgAdmin password
     )
 
 # ─── SUPERVISOR ───────────────────────────────────────────────
