@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📝 All Tasks</h2>
+<a href="/add_task" class="btn btn-warning mb-3">+ Add Task</a>
+
+{% if tasks|length == 0 %}
+<p class="text-muted">No tasks yet.</p>
+{% else %}
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Intern</th>
+            <th>Task</th>
+            <th>Deadline</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tasks %}
+        <tr>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3].strftime('%d %b %Y') }}</td>
+
+            <!-- Priority color -->
+            <td>
+                {% if t[4] == 'High' %}
+                    <span class="badge bg-danger">High</span>
+                {% elif t[4] == 'Medium' %}
+                    <span class="badge bg-warning text-dark">Medium</span>
+                {% else %}
+                    <span class="badge bg-success">Low</span>
+                {% endif %}
+            </td>
+
+            <!-- Status color -->
+            <td>
+                {% if t[5] == 'Completed' %}
+                    <span class="badge bg-success">✅ Completed</span>
+                {% else %}
+                    <span class="badge bg-secondary">⏳ Pending</span>
+                {% endif %}
+            </td>
+
+            <!-- Update status form -->
+            <td>
+                <form method="POST" action="/tasks">
+                    <input type="hidden" name="task_id" value="{{ t[0] }}">
+                    <select name="status" class="form-select form-select-sm d-inline w-auto">
+                        <option value="Pending"   {% if t[5]=='Pending'   %}selected{% endif %}>Pending</option>
+                        <option value="Completed" {% if t[5]=='Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                    <button class="btn btn-sm btn-primary ms-1">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endif %}
+{% endblock %}

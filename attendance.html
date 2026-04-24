@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>📅 Mark Attendance</h2>
+
+{% if interns|length == 0 %}
+<div class="alert alert-warning">⚠️ No interns found. Add interns first.</div>
+{% else %}
+
+<form method="POST" class="mt-3" style="max-width:500px">
+
+    <div class="mb-3">
+        <label class="form-label">Intern</label>
+        <select name="intern_id" class="form-select" required>
+            {% for i in interns %}
+            <option value="{{ i[0] }}">{{ i[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input type="date" name="att_date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+            <option value="Late">Late</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Check-In Time (optional)</label>
+        <input type="time" name="check_in" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Remarks (optional)</label>
+        <input type="text" name="remarks" class="form-control" placeholder="e.g. Arrived late due to traffic">
+    </div>
+
+    <button type="submit" class="btn btn-dark">Mark Attendance</button>
+</form>
+
+{% endif %}
+
+<hr>
+<h4 class="mt-4">Attendance Records</h4>
+
+{% if records|length == 0 %}
+<p class="text-muted">No records yet.</p>
+{% else %}
+
+<table class="table table-bordered table-striped table-hover mt-2">
+    <thead class="table-dark">
+        <tr>
+            <th>Intern</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Check-In</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2].strftime('%d %b %Y') }}</td>
+
+            <td>
+                {% if r[3] == 'Present' %}
+                    <span class="badge bg-success">Present</span>
+                {% elif r[3] == 'Absent' %}
+                    <span class="badge bg-danger">Absent</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Late</span>
+                {% endif %}
+            </td>
+
+            <td>{{ r[4] if r[4] else '—' }}</td>
+            <td>{{ r[5] if r[5] else '—' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endif %}
+{% endblock %}
